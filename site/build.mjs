@@ -329,7 +329,7 @@ ${header("../../", "videos")}
       ${s.img ? `<figure><img src="${esc(s.img)}" alt="${esc(s.cap || "")}" loading="lazy">${s.cap ? `<figcaption>${esc(s.cap)}</figcaption>` : ""}</figure>` : ""}
     </section>`).join("")}</div>` : ""}
 
-    ${v.youtube ? `<div class="yt-cta"><h2>عايز تتفرج على الفيديو كامل؟</h2><p>الفيديو كامل، بالصوت والشرح خطوة بخطوة، على قناة اليوتيوب.</p><p><a class="btn yt-sub" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب ↗</a> <a class="btn ghost" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></p></div>` : ""}
+    ${v.youtube && v.pending ? `<div class="yt-cta"><h2>الفيديو الكامل نازل قريب</h2><p>المقال واللينكات كلها هنا، والفيديو هينزل على قناة اليوتيوب.</p><p><a class="btn yt-sub" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></p></div>` : v.youtube ? `<div class="yt-cta"><h2>عايز تتفرج على الفيديو كامل؟</h2><p>الفيديو كامل، بالصوت والشرح خطوة بخطوة، على قناة اليوتيوب.</p><p><a class="btn yt-sub" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب ↗</a> <a class="btn ghost" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></p></div>` : ""}
 
     ${(v.steps || []).length ? `<h2>الطريقة</h2>
     <ol class="steps">${v.steps.map((s) => `<li><div><b>${esc(s.title)}</b>${esc(s.text || "")}</div></li>`).join("")}</ol>` : ""}

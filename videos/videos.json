@@ -382,7 +382,8 @@
           "url": "https://www.youtube.com/playlist?list=PLe7-KBAqKB_HoBl4sFyJg4lfBFNu074Xy"
         }
       ],
-      "motions": []
+      "motions": [],
+      "pending": true
     },
     {
       "slug": "claude-editor-zero",
