@@ -2,6 +2,93 @@
   "_howto": "كل فيديو جديد = عنصر جديد في videos (الأحدث فوق). حط ملف الفيديو والصورة في videos/<slug>/ وبعدين شغّل: node site/build.mjs — شوف ADDING-VIDEOS.md",
   "videos": [
     {
+      "slug": "yawmiyat-mosammem",
+      "title": "يوميات مصمم",
+      "date": "2026-12",
+      "summary": "حكايات قصيرة من شغل مصمم، مرسومة مانجا. كل يوم موقف وحله. كل الأيام هنا، اتفرج عليها بالترتيب.",
+      "video": "day01.mp4",
+      "poster": "day01.jpg",
+      "episodes": [
+        {
+          "day": 1,
+          "title": "النت قطع!",
+          "caption": "كان فيه مصمم كل شغله يبدأ بالـ AI.. لحد ما النت قطع.\nالفكرة عليك، والـ AI يساعدك تنفّذها.",
+          "video": "day01.mp4",
+          "poster": "day01.jpg"
+        },
+        {
+          "day": 2,
+          "title": "التلات أسئلة",
+          "caption": "العميل قالك «عاوز تصميم شيك» وسكت؟\nقبل ما تفتح أي برنامج اسأله: مين هيشوفه؟ هيشوفه فين؟ وعاوزه يعمل إيه بعدها؟",
+          "video": "day02.mp4",
+          "poster": "day02.jpg"
+        },
+        {
+          "day": 3,
+          "title": "تعديل صغير",
+          "caption": "العميل قالك «تعديل صغير»؟ قبل ما تفتح الملف، اسأله عاوز يحل إيه.",
+          "video": "day03.mp4",
+          "poster": "day03.jpg"
+        },
+        {
+          "day": 4,
+          "title": "الفولدرات والأسماء",
+          "caption": "final اتنين و final بچد المرة دي؟\nفولدر بالتاريخ واسم العميل، وچواه brief و assets و work و export، والملفات v1 و v2 و v3.",
+          "video": "day04.mp4",
+          "poster": "day04.jpg"
+        },
+        {
+          "day": 5,
+          "title": "Auto Reframe",
+          "caption": "العميل عاوز الفيديو بتلات مقاسات؟\nفي Premiere: من قايمة Sequence دوس Auto Reframe Sequence، وراجع كل shot بنفسك.",
+          "video": "day05.mp4",
+          "poster": "day05.jpg"
+        },
+        {
+          "day": 6,
+          "title": "تنضيف الصوت",
+          "caption": "صوتك وراه دوشة؟\nEssential Sound، وبعدين Dialogue، وبعدين Enhance Speech. ومتسيبش الـ Mix Amount على الآخر.",
+          "video": "day06.mp4",
+          "poster": "day06.jpg"
+        },
+        {
+          "day": 7,
+          "title": "ترتيب التصميم",
+          "caption": "لو كل حاجة كبيرة، مفيش حاجة باينة.\nعنوان كبير، وسطر أصغر، وزرار بلون مختلف، وفراغ حواليهم.",
+          "video": "day07.mp4",
+          "poster": "day07.jpg"
+        },
+        {
+          "day": 8,
+          "title": "Canva Cora",
+          "caption": "Canva نزّلت Cora: تديها الـ brief وتبني المشروع كله، وكله editable.\nبتوصل للناس على مراحل، والقرار عندك إنت.",
+          "video": "day08.mp4",
+          "poster": "day08.jpg"
+        },
+        {
+          "day": 9,
+          "title": "Firefly Design",
+          "caption": "Firefly Design من Adobe: canvas واحدة للـ vector والصور والـ motion والـ 3D والـ print.\nلسه beta، فراجع كل ملف قبل ما تسلّم.",
+          "video": "day09.mp4",
+          "poster": "day09.jpg"
+        },
+        {
+          "day": 10,
+          "title": "Mockups في Photoshop",
+          "caption": "Mockups جوه Photoshop beta: ركّب التصميم على أي سطح.\nموجود في نسخة الـ beta بس.",
+          "video": "day10.mp4",
+          "poster": "day10.jpg"
+        },
+        {
+          "day": 11,
+          "title": "ألوان Premiere",
+          "caption": "Color Mode في Premiere خرج من الـ beta.\nاعمل update وچرّبه على مشروع قديم الأول.",
+          "video": "day11.mp4",
+          "poster": "day11.jpg"
+        }
+      ]
+    },
+    {
       "slug": "blender-3d-reel",
       "title": "فيديو 3D تتحكم في حركة الكاميرا فيه: Blender مع Claude أو ChatGPT",
       "date": "2026-12",

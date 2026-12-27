@@ -311,6 +311,27 @@ const bankLink = (code) => `../../${LATEST}/#${encodeURIComponent(code)}`;
 for (const v of videos) {
   const dir = `videos/${v.slug}`;
   if (!existsSync(ROOT + dir)) { console.warn(`! missing folder ${dir}`); continue; }
+  if (v.episodes) {
+    const eps = v.episodes.map((e) => `<section id="day-${esc(e.day)}" style="max-width:300px;width:100%">
+      <video src="${esc(e.video)}" poster="${esc(e.poster)}" controls playsinline preload="none" style="width:100%;border-radius:14px;background:#000"></video>
+      <span class="en">اليوم ${esc(e.day)}</span>
+      <h3>${esc(e.title)}</h3>
+      <p>${esc(e.caption).replace(/\n/g, "<br>")}</p>
+    </section>`).join("");
+    const pauseOthers = `<script>document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause()})},true)</script>`;
+    writeFileSync(ROOT + dir + "/index.html", `${head(`${v.title} · ${SITE.name}`, v.summary || SITE.desc, "../../")}
+${header("../../", "videos")}
+<article class="kpage">
+  <span class="en">سلسلة · ${esc(v.date || "")}</span>
+  <h1>${esc(v.title)}</h1>
+  <p class="lead">${esc(v.summary || "")}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start">${eps}</div>
+  <p><a class="back" href="../">→ كل الفيديوهات</a></p>
+</article>
+${pauseOthers}
+${footer()}`);
+    continue;
+  }
   const page = `${head(`${v.title} · ${SITE.name}`, v.summary || SITE.desc, "../../")}
 ${header("../../", "videos")}
 <article class="vpage${v.youtube ? " wide" : ""}">
