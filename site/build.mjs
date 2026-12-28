@@ -312,13 +312,13 @@ for (const v of videos) {
   const dir = `videos/${v.slug}`;
   if (!existsSync(ROOT + dir)) { console.warn(`! missing folder ${dir}`); continue; }
   if (v.episodes) {
-    const eps = v.episodes.map((e) => `<section id="day-${esc(e.day)}" style="max-width:300px;width:100%">
+    const eps = v.episodes.map((e) => `<section id="day-${esc(e.day)}"${e.from ? ` data-from="${esc(e.from)}" hidden` : ""} style="max-width:300px;width:100%">
       <video src="${esc(e.video)}" poster="${esc(e.poster)}" controls playsinline preload="none" style="width:100%;border-radius:14px;background:#000"></video>
       <span class="en">اليوم ${esc(e.day)}</span>
       <h3>${esc(e.title)}</h3>
       <p>${esc(e.caption).replace(/\n/g, "<br>")}</p>
     </section>`).join("");
-    const pauseOthers = `<script>document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause()})},true)</script>`;
+    const pauseOthers = `<script>document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause()})},true);document.querySelectorAll("[data-from]").forEach(function(s){if(Date.now()>=Date.parse(s.dataset.from))s.hidden=false})</script>`;
     writeFileSync(ROOT + dir + "/index.html", `${head(`${v.title} · ${SITE.name}`, v.summary || SITE.desc, "../../")}
 ${header("../../", "videos")}
 <article class="kpage">
