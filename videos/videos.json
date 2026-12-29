@@ -249,61 +249,6 @@
       "motions": []
     },
     {
-      "slug": "three-tools-reel",
-      "title": "٣ أدوات هتوفّر عليك وقت في التصميم والمونتاج",
-      "date": "2026-12",
-      "summary": "Affinity وObject Matte وGenerative Remove: كل أداة بتعمل إيه، ومفيدة إمتى، وتاخد بالك من إيه.",
-      "video": "video.mp4",
-      "poster": "poster.jpg",
-      "article": [
-        {
-          "h": "الفكرة",
-          "p": [
-            "لو بتصمم أو بتمنتچ، في حاجات صغيرة بتاكل وقتك كل يوم. دي تلات أدوات بتختصر جزء منها. اللقطات اللي جوه الفيديو رسومات للتوضيح، مش تسجيل شاشة من البرامج نفسها."
-          ]
-        },
-        {
-          "h": "الأولى: Affinity",
-          "p": [
-            "برنامج واحد فيه الـ Vector، وتعديل الصور، والـ Layout، وببلاش للأفراد. مناسب لو بتبدأ ومش عايز تدفع اشتراك، أو لو شغلك بيتنقل بين الرسم والصور والصفحات."
-          ]
-        },
-        {
-          "h": "التانية: Object Matte في After Effects",
-          "p": [
-            "بدل ما تعمل Roto فريم بفريم، بتختار الشخص بـ click واحدة، والبرنامج يفصله من الـ background ويتتبعه في اللقطة. راجع الحواف بعدها، خصوصًا الشعر والحركة السريعة."
-          ]
-        },
-        {
-          "h": "التالتة: Generative Remove في Premiere",
-          "p": [
-            "علّم على أي حاجة مضايقاك في اللقطة، والأداة تشيلها وتكمّل مكانها. خد بالك: لسه beta، وبتستهلك credits، فجرّبها على لقطة قصيرة الأول."
-          ]
-        }
-      ],
-      "tools": [
-        {
-          "name": "Affinity",
-          "type": "Design",
-          "use": "Vector وصور وLayout",
-          "url": "https://www.affinity.studio"
-        },
-        {
-          "name": "After Effects",
-          "type": "Motion",
-          "use": "Object Matte",
-          "url": "https://www.adobe.com/products/aftereffects.html"
-        },
-        {
-          "name": "Premiere",
-          "type": "Editing",
-          "use": "Generative Remove",
-          "url": "https://www.adobe.com/products/premiere.html"
-        }
-      ],
-      "motions": []
-    },
-    {
       "slug": "graphic-design-roadmap",
       "title": "رود ماب الجرافيك ديزاين من الصفر: ٩ خطوات ببلاش",
       "date": "2026-12",
