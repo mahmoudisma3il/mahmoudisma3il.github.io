@@ -52,9 +52,9 @@ const head = (title, desc, base) => `<!doctype html>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<link rel="icon" type="image/png" sizes="64x64" href="${base}site/img/favicon-64.png">
-<link rel="icon" type="image/png" sizes="32x32" href="${base}site/img/favicon-32.png">
-<link rel="apple-touch-icon" href="${base}site/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="${base}site/img/favicon-manga-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="${base}site/img/favicon-manga-32.png">
+<link rel="apple-touch-icon" href="${base}site/img/apple-touch-icon-manga.png">
 <link rel="stylesheet" href="${base}site/site.css?v=${CSS_V}">
 </head>
 <body>
@@ -126,7 +126,7 @@ go();v.addEventListener("loadeddata",go);
 ["touchstart","pointerdown","scroll","keydown"].forEach(function(e){window.addEventListener(e,function h(){if(v.paused)go();window.removeEventListener(e,h);},{passive:true});});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&v.paused)go();});})();</script>
 <section class="hero">
-  <img class="me" src="site/img/me.webp" alt="محمود إسماعيل" width="132" height="132">
+  <img class="me" src="site/img/me-manga.webp" alt="محمود إسماعيل" width="132" height="132">
   <div>
     <h1>خلّي Claude يعملك فيديوهات <u>كأني أنا اللي عاملها</u></h1>
     <p>أنا محمود، مصمم ومونتير. هنا هتلاقي بنك الحركات بتاعي، وكل فيديو بنزّله ليه صفحة فيها هو اتعمل إزاي وبأنهي أدوات.</p>
@@ -189,7 +189,7 @@ ${(catalog.highlights || []).length ? `<section class="news" aria-label="الج�
     </button>
   </div>
   <div class="yt-card">
-    <img class="me" src="site/img/me.webp" alt="" width="88" height="88">
+    <img class="me" src="site/img/me-manga.webp" alt="" width="88" height="88">
     <div><b>Mahmoud Ismail Creative</b><span class="mono">@mahmoudismail.creative</span></div>
     <p>الشرح الطويل بنزّله على اليوتيوب: الفيديو كامل من الصفر لحد ما يطلع، وبعده الريلز على إنستجرام.</p>
     <a class="btn yt-sub" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
