@@ -336,7 +336,7 @@ ${footer()}`);
 ${header("../../", "videos")}
 <article class="vpage${v.youtube ? " wide" : ""}">
   <div class="player">
-    ${v.youtube ? `<img src="${esc(v.poster)}" alt="${esc(v.title)}">` : `<video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>`}
+    ${v.youtube ? `<img src="${esc(v.thumb || v.poster)}" alt="${esc(v.title)}">` : `<video src="${esc(v.video)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video>`}
   </div>
   <div>
     <span class="en">${esc(v.date || "")}</span>

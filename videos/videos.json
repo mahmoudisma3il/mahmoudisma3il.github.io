@@ -255,7 +255,7 @@
       "summary": "لو عايز تتعلم Graphic Design وماتعرفش تبدأ منين: ٩ خطوات بالترتيب، كل خطوة فيها قنوات يوتيوب ببلاش عربي وإنجليزي. الفيديو كامل واللينكات هنا.",
       "video": "",
       "youtube": "BJcbJE7hmPQ",
-      "poster": "poster-manga.jpg",
+      "poster": "poster-manga-v2.jpg",
       "article": [
         {
           "h": "الفكرة",
@@ -506,7 +506,8 @@
           "url": "https://www.facebook.com/share/1BsHf61s8S/"
         }
       ],
-      "motions": []
+      "motions": [],
+      "thumb": "thumb-manga.jpg"
     },
     {
       "slug": "claude-editor-zero",
@@ -515,7 +516,7 @@
       "summary": "فيديو ٢٠ ثانية لبراند هدوم بالصوت والكابشن والموشن، من غير Premiere ولا After Effects. الشرح كامل خطوة بخطوة، من تنزيل Claude لحد الرندر.",
       "video": "",
       "youtube": "BZfm5UKprcA",
-      "poster": "poster-manga.jpg",
+      "poster": "poster-manga-v2.jpg",
       "article": [
         {
           "h": "الفكرة",
@@ -649,7 +650,8 @@
       ],
       "motions": [
         "T104"
-      ]
+      ],
+      "thumb": "thumb-manga.jpg"
     },
     {
       "slug": "ig-agent-reel",
