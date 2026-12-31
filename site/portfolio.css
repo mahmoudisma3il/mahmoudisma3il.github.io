@@ -81,6 +81,12 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
 .f-dotsrow i{width:7px;height:7px;border-radius:50%;background:#cfc8d9;cursor:pointer;display:block}
 .f-dotsrow i.on{background:var(--acc);transform:scale(1.25)}
 .f-pdfbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.f-old{margin-top:30px;text-align:center}
+.f-oldbtn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:6px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--text)}
+.f-oldbtn i{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid rgba(var(--acc-rgb),.45);display:grid;place-items:center;transition:transform .2s}
+.f-oldbtn i::before{content:"";border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--acc);margin-left:3px}
+.f-oldbtn[aria-expanded="true"] i{transform:rotate(90deg)}
+#oldbox{margin-top:18px}
 
 /* reels */
 .f-reels{position:relative}
@@ -140,3 +146,4 @@ body.pf footer{padding-inline:max(16px,calc((100% - 1088px)/2))}
   .f-reels .f-nav.prev{left:2px}.f-reels .f-nav.next{right:2px}
   .f-row img{height:44px}
 }
+#pdf .stage img{object-fit:cover}

@@ -7,7 +7,8 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
   const P = JSON.parse(readFileSync(ROOT + "site/profile.json", "utf8"));
   const brands = JSON.parse(readFileSync(ROOT + "portfolio/assets/brands.json", "utf8")).filter((f) => existsSync(ROOT + "portfolio/assets/brands/" + f));
   const cssV = createHash("md5").update(readFileSync(ROOT + "site/portfolio.css")).digest("hex").slice(0, 8);
-  const N = (P.pages || readdirSync(ROOT + "portfolio/assets/pages").length);
+  const N = (P.pages || readdirSync(ROOT + "portfolio/assets/pages-2027").length);
+  const OLDN = (P.oldPages || readdirSync(ROOT + "portfolio/assets/pages").length);
 
   const ICON = {
     case: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
@@ -76,14 +77,30 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
     <h2>Portfolio Work</h2>
     <p class="f-sub">A selection of creative visual work across branding, campaigns, and motion design.</p>
     <div class="f-pdf" id="pdf">
-      <div class="stage"><img id="pdfimg" src="assets/pages/01.webp" alt="Portfolio page 1" width="1500" height="845"></div>
+      <div class="stage"><img id="pdfimg" src="assets/pages-2027/01.webp" alt="Portfolio page 1" width="1500" height="845"></div>
       <button class="f-nav prev" id="pdfprev" aria-label="Previous page" disabled>‹</button>
       <button class="f-nav next" id="pdfnext" aria-label="Next page">›</button>
     </div>
     <div class="f-dotsrow" id="pdfdots" role="tablist" aria-label="Portfolio pages"></div>
     <div class="f-pdfbtns">
-      <a class="f-btn solid" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" target="_blank" rel="noopener">Open PDF</a>
-      <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" download>Download PDF</a>
+      <a class="f-btn solid" href="assets/Mahmoud-Ismail-Portfolio-2027.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2027.pdf" download>Download PDF</a>
+    </div>
+
+    <div class="f-old">
+      <button type="button" class="f-oldbtn" id="oldbtn" aria-expanded="false" aria-controls="oldbox"><span>Old Portfolio</span><i aria-hidden="true"></i></button>
+      <div id="oldbox" hidden>
+        <div class="f-pdf" id="oldpdf">
+          <div class="stage"><img id="oldimg" alt="Old portfolio page 1" width="1500" height="845"></div>
+          <button class="f-nav prev" id="oldprev" aria-label="Previous page" disabled>‹</button>
+          <button class="f-nav next" id="oldnext" aria-label="Next page">›</button>
+        </div>
+        <div class="f-dotsrow" id="olddots" role="tablist" aria-label="Old portfolio pages"></div>
+        <div class="f-pdfbtns">
+          <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" target="_blank" rel="noopener">Open PDF</a>
+          <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" download>Download PDF</a>
+        </div>
+      </div>
     </div>
   </div></section>
 
@@ -119,18 +136,24 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
 </div>
 <script>
 (function(){
-  var N=${N},cur=1,img=document.getElementById('pdfimg'),dots=document.getElementById('pdfdots'),pv=document.getElementById('pdfprev'),nx=document.getElementById('pdfnext');
   var pad=function(i){return (i<10?'0':'')+i};
-  for(var i=1;i<=N;i++){var d=document.createElement('i');d.dataset.i=i;d.setAttribute('role','tab');d.setAttribute('aria-label','Page '+i);dots.appendChild(d)}
-  function go(i){cur=Math.max(1,Math.min(N,i));img.src='assets/pages/'+pad(cur)+'.webp';img.alt='Portfolio page '+cur;
-    [].forEach.call(dots.children,function(d,k){d.className=(k+1===cur)?'on':''});pv.disabled=cur===1;nx.disabled=cur===N;
-    if(cur<N){var p=new Image();p.src='assets/pages/'+pad(cur+1)+'.webp'}}
-  dots.addEventListener('click',function(e){if(e.target.dataset.i)go(+e.target.dataset.i)});
-  pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
-  var sx=0,st=document.querySelector('#pdf .stage');
-  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
-  go(1);
+  function viewer(pre,dir,N,label){
+    var cur=1,img=document.getElementById(pre+'img'),dots=document.getElementById(pre+'dots'),pv=document.getElementById(pre+'prev'),nx=document.getElementById(pre+'next');
+    for(var i=1;i<=N;i++){var d=document.createElement('i');d.dataset.i=i;d.setAttribute('role','tab');d.setAttribute('aria-label','Page '+i);dots.appendChild(d)}
+    function go(i){cur=Math.max(1,Math.min(N,i));img.src=dir+'/'+pad(cur)+'.webp';img.alt=label+' page '+cur;
+      [].forEach.call(dots.children,function(d,k){d.className=(k+1===cur)?'on':''});pv.disabled=cur===1;nx.disabled=cur===N;
+      if(cur<N){var p=new Image();p.src=dir+'/'+pad(cur+1)+'.webp'}}
+    dots.addEventListener('click',function(e){if(e.target.dataset.i)go(+e.target.dataset.i)});
+    pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+    var sx=0,st=img.parentNode;
+    st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+    go(1);
+  }
+  viewer('pdf','assets/pages-2027',${N},'Portfolio');
+  var ob=document.getElementById('oldbtn'),ox=document.getElementById('oldbox'),oldReady=false;
+  ob.addEventListener('click',function(){var open=ox.hidden;ox.hidden=!open;ob.setAttribute('aria-expanded',open);
+    if(open&&!oldReady){viewer('old','assets/pages',${OLDN},'Old portfolio');oldReady=true}});
 
   var ids=${JSON.stringify(P.reels)},tr=document.getElementById('reels-track');
   ids.forEach(function(id,k){var b=document.createElement('button');b.className='f-reel';b.type='button';b.setAttribute('aria-label','Play reel '+(k+1));
