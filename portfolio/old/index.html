@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Portfolio · Mahmoud Ismail</title>
+<meta name="description" content="Mahmoud Ismail, Senior Graphic Designer, Motion Graphic &amp; Video Editor. 10+ years, 60+ global and regional brands. Portfolio, reels, experience and brands.">
+<meta property="og:title" content="Old Portfolio · Mahmoud Ismail">
+<meta property="og:description" content="Mahmoud Ismail, Senior Graphic Designer, Motion Graphic &amp; Video Editor. 10+ years, 60+ global and regional brands. Portfolio, reels, experience and brands.">
+<link rel="icon" type="image/png" sizes="64x64" href="../../site/img/favicon-manga-v2-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../site/img/favicon-manga-v2-32.png">
+<link rel="apple-touch-icon" href="../../site/img/apple-touch-icon-manga-v2.png">
+<link rel="stylesheet" href="../../site/site.css?v=03a11f2c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap"><link rel="stylesheet" href="../../site/portfolio.css?v=10a593e3">
+</head>
+<body class="pf">
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="../../" aria-label="الرئيسية"><img src="../../site/img/logo-BK.svg" alt="Mahmoud Ismail" width="80" height="44"></a>
+  <nav class="nav">
+    <a href="../../">الصفحة الأساسية</a>
+    <a href="../../portfolio/" aria-current="page">البورتفوليو</a>
+    <a href="../../bank/">بنك الحركات</a>
+    <a href="../../videos/">الفيديوهات</a>
+    <a href="../../skills/">السكيلز</a>
+    <a href="../../tools/">الأدوات</a>
+  </nav>
+</header>
+
+<div class="folio">
+  <section class="f-sec"><div class="container">
+    <h2>Old Portfolio</h2>
+    <p class="f-sub"><a href="../">← Back to the new portfolio</a></p>
+    <div class="f-pdf" id="pdf">
+      <div class="stage"><img id="pdfimg" src="../assets/pages/01.webp" alt="Old portfolio page 1" width="1500" height="845"></div>
+      <button class="f-nav prev" id="pdfprev" aria-label="Previous page" disabled>‹</button>
+      <button class="f-nav next" id="pdfnext" aria-label="Next page">›</button>
+    </div>
+    <div class="f-dotsrow" id="pdfdots" role="tablist" aria-label="Old portfolio pages"></div>
+    <div class="f-pdfbtns">
+      <a class="f-btn solid" href="../assets/Mahmoud-Ismail-Portfolio-2026.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="f-btn ghost" href="../assets/Mahmoud-Ismail-Portfolio-2026.pdf" download>Download PDF</a>
+    </div>
+  </div></section>
+</div>
+<script>
+(function(){
+  var pad=function(i){return (i<10?'0':'')+i};
+  function viewer(pre,dir,N,label){
+    var cur=1,img=document.getElementById(pre+'img'),dots=document.getElementById(pre+'dots'),pv=document.getElementById(pre+'prev'),nx=document.getElementById(pre+'next');
+    for(var i=1;i<=N;i++){var d=document.createElement('i');d.dataset.i=i;d.setAttribute('role','tab');d.setAttribute('aria-label','Page '+i);dots.appendChild(d)}
+    function go(i){cur=Math.max(1,Math.min(N,i));img.src=dir+'/'+pad(cur)+'.webp';img.alt=label+' page '+cur;
+      [].forEach.call(dots.children,function(d,k){d.className=(k+1===cur)?'on':''});pv.disabled=cur===1;nx.disabled=cur===N;
+      if(cur<N){var p=new Image();p.src=dir+'/'+pad(cur+1)+'.webp'}}
+    dots.addEventListener('click',function(e){if(e.target.dataset.i)go(+e.target.dataset.i)});
+    pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+    var sx=0,st=img.parentNode;
+    st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+    go(1);
+  }
+  viewer('pdf','../assets/pages',51,'Old portfolio');
+})();
+</script>
+
+<footer>
+  <div class="links">
+    <a href="https://www.youtube.com/@mahmoudismail.creative" target="_blank" rel="noopener">YouTube<small>@mahmoudismail.creative</small></a>
+    <a href="https://www.instagram.com/mahmoudismail.creative/" target="_blank" rel="noopener">Instagram<small>@mahmoudismail.creative</small></a>
+    <a href="https://www.facebook.com/mahmoudismail.creative/" target="_blank" rel="noopener">Facebook<small>@mahmoudismail.creative</small></a>
+    <a href="https://www.linkedin.com/in/mahmoud-ismaiil" target="_blank" rel="noopener">LinkedIn<small>in/mahmoud-ismaiil</small></a>
+    <a href="https://behance.net/mahmoud_ismaiil" target="_blank" rel="noopener">Behance<small>mahmoud_ismaiil</small></a>
+  </div>
+  <small>© 2026 Mahmoud Ismail Creative</small>
+</footer>
+</div>
+</body>
+</html>

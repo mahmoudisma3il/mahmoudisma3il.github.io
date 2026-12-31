@@ -25,6 +25,22 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
     ["Email", "mailto:mahmoud_esma3il@hotmail.com", '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'],
   ];
 
+  const VIEWER = `  var pad=function(i){return (i<10?'0':'')+i};
+  function viewer(pre,dir,N,label){
+    var cur=1,img=document.getElementById(pre+'img'),dots=document.getElementById(pre+'dots'),pv=document.getElementById(pre+'prev'),nx=document.getElementById(pre+'next');
+    for(var i=1;i<=N;i++){var d=document.createElement('i');d.dataset.i=i;d.setAttribute('role','tab');d.setAttribute('aria-label','Page '+i);dots.appendChild(d)}
+    function go(i){cur=Math.max(1,Math.min(N,i));img.src=dir+'/'+pad(cur)+'.webp';img.alt=label+' page '+cur;
+      [].forEach.call(dots.children,function(d,k){d.className=(k+1===cur)?'on':''});pv.disabled=cur===1;nx.disabled=cur===N;
+      if(cur<N){var p=new Image();p.src=dir+'/'+pad(cur+1)+'.webp'}}
+    dots.addEventListener('click',function(e){if(e.target.dataset.i)go(+e.target.dataset.i)});
+    pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+    var sx=0,st=img.parentNode;
+    st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+    go(1);
+  }
+`;
+
   const brandRow = (list) => list.map((f) => `<img src="assets/brands/${esc(f)}" alt="" decoding="async">`).join("");
   const half = Math.ceil(brands.length / 2);
   const r1 = brands.slice(0, half), r2 = brands.slice(half);
@@ -88,19 +104,7 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
     </div>
 
     <div class="f-old">
-      <button type="button" class="f-oldbtn" id="oldbtn" aria-expanded="false" aria-controls="oldbox"><span>Old Portfolio</span><i aria-hidden="true"></i></button>
-      <div id="oldbox" hidden>
-        <div class="f-pdf" id="oldpdf">
-          <div class="stage"><img id="oldimg" alt="Old portfolio page 1" width="1500" height="845"></div>
-          <button class="f-nav prev" id="oldprev" aria-label="Previous page" disabled>‹</button>
-          <button class="f-nav next" id="oldnext" aria-label="Next page">›</button>
-        </div>
-        <div class="f-dotsrow" id="olddots" role="tablist" aria-label="Old portfolio pages"></div>
-        <div class="f-pdfbtns">
-          <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" target="_blank" rel="noopener">Open PDF</a>
-          <a class="f-btn ghost" href="assets/Mahmoud-Ismail-Portfolio-2026.pdf" download>Download PDF</a>
-        </div>
-      </div>
+      <a class="f-oldbtn" href="old/"><span>Old Portfolio</span><i aria-hidden="true"></i></a>
     </div>
   </div></section>
 
@@ -136,25 +140,7 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
 </div>
 <script>
 (function(){
-  var pad=function(i){return (i<10?'0':'')+i};
-  function viewer(pre,dir,N,label){
-    var cur=1,img=document.getElementById(pre+'img'),dots=document.getElementById(pre+'dots'),pv=document.getElementById(pre+'prev'),nx=document.getElementById(pre+'next');
-    for(var i=1;i<=N;i++){var d=document.createElement('i');d.dataset.i=i;d.setAttribute('role','tab');d.setAttribute('aria-label','Page '+i);dots.appendChild(d)}
-    function go(i){cur=Math.max(1,Math.min(N,i));img.src=dir+'/'+pad(cur)+'.webp';img.alt=label+' page '+cur;
-      [].forEach.call(dots.children,function(d,k){d.className=(k+1===cur)?'on':''});pv.disabled=cur===1;nx.disabled=cur===N;
-      if(cur<N){var p=new Image();p.src=dir+'/'+pad(cur+1)+'.webp'}}
-    dots.addEventListener('click',function(e){if(e.target.dataset.i)go(+e.target.dataset.i)});
-    pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
-    var sx=0,st=img.parentNode;
-    st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-    st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
-    go(1);
-  }
-  viewer('pdf','assets/pages-2027',${N},'Portfolio');
-  var ob=document.getElementById('oldbtn'),ox=document.getElementById('oldbox'),oldReady=false;
-  ob.addEventListener('click',function(){var open=ox.hidden;ox.hidden=!open;ob.setAttribute('aria-expanded',open);
-    if(open&&!oldReady){viewer('old','assets/pages',${OLDN},'Old portfolio');oldReady=true}});
-
+${VIEWER}  viewer('pdf','assets/pages-2027',${N},'Portfolio');
   var ids=${JSON.stringify(P.reels)},tr=document.getElementById('reels-track');
   ids.forEach(function(id,k){var b=document.createElement('button');b.className='f-reel';b.type='button';b.setAttribute('aria-label','Play reel '+(k+1));
     b.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl"></span>';
@@ -171,4 +157,31 @@ export function buildPortfolio({ ROOT, head, header, footer, SITE, esc }) {
   page = page.replace("</head>", fontLink + "\n</head>").replace("<body>", '<body class="pf">');
   mkdirSync(ROOT + "portfolio", { recursive: true });
   writeFileSync(ROOT + "portfolio/index.html", page);
+
+  const oldBody = `
+<div class="folio">
+  <section class="f-sec"><div class="container">
+    <h2>Old Portfolio</h2>
+    <p class="f-sub"><a href="../">← Back to the new portfolio</a></p>
+    <div class="f-pdf" id="pdf">
+      <div class="stage"><img id="pdfimg" src="../assets/pages/01.webp" alt="Old portfolio page 1" width="1500" height="845"></div>
+      <button class="f-nav prev" id="pdfprev" aria-label="Previous page" disabled>‹</button>
+      <button class="f-nav next" id="pdfnext" aria-label="Next page">›</button>
+    </div>
+    <div class="f-dotsrow" id="pdfdots" role="tablist" aria-label="Old portfolio pages"></div>
+    <div class="f-pdfbtns">
+      <a class="f-btn solid" href="../assets/Mahmoud-Ismail-Portfolio-2026.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="f-btn ghost" href="../assets/Mahmoud-Ismail-Portfolio-2026.pdf" download>Download PDF</a>
+    </div>
+  </div></section>
+</div>
+<script>
+(function(){
+${VIEWER}  viewer('pdf','../assets/pages',${OLDN},'Old portfolio');
+})();
+</script>`;
+  let old = `${head("Old Portfolio · Mahmoud Ismail", P.desc, "../../")}\n${header("../../", "portfolio")}\n${oldBody}\n${footer()}`;
+  old = old.replace("</head>", fontLink.replace("../site/", "../../site/") + "\n</head>").replace("<body>", '<body class="pf">');
+  mkdirSync(ROOT + "portfolio/old", { recursive: true });
+  writeFileSync(ROOT + "portfolio/old/index.html", old);
 }
